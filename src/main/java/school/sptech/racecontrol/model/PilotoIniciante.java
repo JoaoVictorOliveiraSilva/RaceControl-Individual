@@ -1,8 +1,11 @@
 package school.sptech.racecontrol.model;
 
 public class PilotoIniciante extends Piloto {
-    public PilotoIniciante(int numero, String nome) {
+    private int mesesExperiencia;
+
+    public PilotoIniciante(int numero, String nome, int mesesExperiencia) {
         super(numero, nome);
+        setMesesExperiencia(mesesExperiencia);
     }
 
     @Override
@@ -11,5 +14,14 @@ public class PilotoIniciante extends Piloto {
         if (posicao == 2) return 5;
         if (posicao == 3) return 3;
         return 0;
+    }
+
+    public int getMesesExperiencia() { return mesesExperiencia; }
+
+    public void setMesesExperiencia(int mesesExperiencia) {
+        if (mesesExperiencia < 0) {
+            throw new IllegalArgumentException("Experiencia nao pode ser negativa.");
+        }
+        this.mesesExperiencia = mesesExperiencia;
     }
 }
