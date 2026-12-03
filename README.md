@@ -1,102 +1,120 @@
 # RaceControl
 
-![Java](https://img.shields.io/badge/Java-17%2B-orange)
-![Maven](https://img.shields.io/badge/Maven-Build-blue)
-![POO](https://img.shields.io/badge/Paradigma-POO-green)
-
-## Sobre o projeto
-
-O **RaceControl** é um sistema de gerenciamento de campeonatos de corrida desenvolvido em Java. Seu objetivo é cadastrar pilotos, registrar resultados de corridas, calcular pontuações e gerar a classificação geral do campeonato.
-
-O projeto foi desenvolvido com finalidade acadêmica, no curso de Sistemas de Informação da SPTech, para aplicar os conceitos de Programação Orientada a Objetos (POO) em um cenário de competição automobilística.
+Sistema de gerenciamento de campeonato de corridas desenvolvido em Java para o curso de Sistemas de Informação da SPTech. O projeto aplica programação orientada a objetos e integra uma interface de linha de comando (CLI) a um banco de dados MySQL.
 
 ## Funcionalidades
 
-- Cadastro de pilotos profissionais e iniciantes.
-- Busca de pilotos pelo número de identificação.
-- Registro dos três primeiros colocados de cada corrida.
-- Cálculo e acúmulo de pontos conforme a categoria do piloto.
-- Classificação geral ordenada por pontuação.
-- Validação de números duplicados, pilotos inexistentes e resultados inválidos.
-- Tratamento de erros com exception personalizada.
+- Cadastrar pilotos profissionais (com equipe) e iniciantes (com meses de experiência).
+- Listar os pilotos cadastrados no MySQL, incluindo os atributos das subclasses.
+- Buscar um piloto pelo número de identificação.
+- Registrar os três primeiros colocados de uma corrida e atualizar os pontos no banco.
+- Exibir a classificação geral por pontuação.
+- Validar números duplicados, categorias, dados inválidos e pódios com pilotos repetidos ou inexistentes.
+
+Os dados permanecem no banco ao fechar e reabrir o programa. O sistema representa um único campeonato; registra os pontos acumulados, não um histórico individual de corridas.
 
 ## Regras de pontuação
 
-| Posição | Piloto profissional | Piloto iniciante |
+| Posição | Profissional | Iniciante |
 | --- | ---: | ---: |
-| 1º lugar | 10 pontos | 8 pontos |
-| 2º lugar | 6 pontos | 5 pontos |
-| 3º lugar | 4 pontos | 3 pontos |
-| Demais posições | 0 pontos | 0 pontos |
+| 1º | 10 | 8 |
+| 2º | 6 | 5 |
+| 3º | 4 | 3 |
+| Demais | 0 | 0 |
 
-Cada piloto deve possuir um número único no campeonato. Um mesmo piloto não pode ocupar duas posições no pódio de uma corrida. Em caso de empate na pontuação geral, é mantida a ordem de cadastro.
+Em caso de empate, o menor número de identificação aparece primeiro. As regras são fictícias e foram criadas para fins didáticos. Os três acréscimos de pontos de uma corrida são gravados em uma transação SQL: se uma atualização falhar, a operação é desfeita.
 
-As regras de pontuação são fictícias e foram definidas para fins didáticos.
+## Conceitos aplicados
 
-## Conceitos de orientação a objetos
-
-| Conceito | Aplicação no projeto |
+| Conceito | Aplicação |
 | --- | --- |
-| Herança | `PilotoProfissional` e `PilotoIniciante` herdam de `Piloto`. |
-| Polimorfismo | Cada categoria implementa sua própria versão de `calcularPontos()`. |
 | Abstração | `Piloto` é uma classe abstrata. |
-| Encapsulamento | Atributos privados e acesso controlado por métodos. |
-| Agregação | `Campeonato` mantém uma lista de pilotos. |
-| Collections | Uso de `List` e `ArrayList` para armazenar e ordenar os pilotos. |
-| Exceptions | Uso de `CorridaInvalidaException`, `throw`, `throws` e `try/catch`. |
+| Herança | `PilotoProfissional` e `PilotoIniciante` estendem `Piloto`. |
+| Polimorfismo | Cada subclasse sobrescreve `calcularPontos()`. |
+| Encapsulamento | Atributos privados e métodos de acesso e validação. |
+| Collections | `List<Piloto>` e `ArrayList` para resultados da consulta e classificação. |
+| Exceptions | `CorridaInvalidaException`, `SQLException`, `throw`, `throws` e `try/catch`. |
+| JDBC e DAO | `Conexao` conecta ao MySQL; `PilotoDAO` executa SQL com parâmetros. |
 
-## Estrutura do projeto
+## Estrutura
 
 ```text
-src/main/java/school/sptech/racecontrol/
-├── exceptions/
-│   └── CorridaInvalidaException.java
-├── model/
-│   ├── Piloto.java
-│   ├── PilotoProfissional.java
-│   └── PilotoIniciante.java
-├── service/
-│   └── Campeonato.java
-└── Main.java
+RaceControl/
+├── database/
+│   └── script.sql
+├── src/main/java/school/sptech/racecontrol/
+│   ├── dao/PilotoDAO.java
+│   ├── database/Conexao.java
+│   ├── exceptions/CorridaInvalidaException.java
+│   ├── model/
+│   │   ├── Piloto.java
+│   │   ├── PilotoProfissional.java
+│   │   └── PilotoIniciante.java
+│   ├── service/Campeonato.java
+│   └── Main.java
+├── database.properties.example
+├── Diagrama_pilotos.drawio.png
+├── RaceControl.drawio
+├── pom.xml
+├── .gitignore
+└── README.md
 ```
 
-## Diagrama de classes UML
+## Diagrama UML
 
-O diagrama de classes UML estará disponível dentro do próprio projeto, representando as classes, seus atributos, métodos e relacionamentos.
-
-## Tecnologias utilizadas
-
-- Java 17 ou superior
-- Maven
-- IntelliJ IDEA
-- Draw.io (modelagem UML)
+O diagrama de classes atualizado está disponível dentro do próprio projeto, em formato editável para o Draw.io e em imagem PNG.
 
 ## Como executar
 
-1. Clone ou baixe este repositório.
-2. Abra a pasta do projeto no IntelliJ IDEA.
-3. Configure o JDK 17 ou superior e importe o `pom.xml` como projeto Maven, se necessário.
-4. Localize a classe `Main.java` no pacote `school.sptech.racecontrol`.
-5. Execute o método `main`.
+### Pré-requisitos
 
-## Exemplo de execução
+- JDK 17 ou superior.
+- IntelliJ IDEA com Maven (o Maven baixa o MySQL Connector/J declarado no `pom.xml`).
+- MySQL Server 8.0.16 ou superior, em execução. O MySQL Workbench é opcional para executar o script.
+
+### Configuração
+
+1. Abra a pasta `RaceControl` no IntelliJ e importe o `pom.xml` como projeto Maven. Aguarde o carregamento das dependências.
+2. Abra uma conexão no MySQL Workbench e execute o arquivo completo `database/script.sql`. O script cria o banco `racecontrol` e a tabela `piloto` sem apagar registros existentes.
+3. Na raiz do projeto, faça uma cópia de `database.properties.example` com o nome `database.properties`. No PowerShell:
+
+   ```powershell
+   Copy-Item database.properties.example database.properties
+   ```
+
+4. Abra `database.properties` e preencha o usuário e a senha do seu MySQL. A URL padrão aponta para `localhost:3306/racecontrol`. Altere a porta se necessário. O arquivo com as credenciais é ignorado pelo Git.
+5. Execute `Main.java`. A pasta de trabalho da configuração Run deve ser a raiz do projeto. O console deve mostrar `Conexao com MySQL realizada!` e o menu.
 
 ```text
-RaceControl Cup
-Classificacao geral:
-1 - Marina | 13 pontos
-2 - Lucas | 10 pontos
-3 - Rafael | 10 pontos
-4 - Beatriz | 3 pontos
-Corrida rejeitada: Um piloto nao pode ocupar duas posicoes.
+========== RaceControl Cup ==========
+1 - Cadastrar piloto
+2 - Listar pilotos
+3 - Buscar piloto pelo numero
+4 - Registrar corrida
+5 - Exibir classificacao
+0 - Sair
 ```
 
-A última mensagem é intencional e demonstra o tratamento da exception quando uma corrida possui um pódio inválido.
+### Teste manual no MySQL
+
+Em um banco novo, cadastre pelo menu:
+
+| Número | Nome | Categoria | Atributo específico |
+| ---: | --- | --- | --- |
+| 44 | Lucas | Profissional | Ferrari |
+| 16 | Rafael | Profissional | Mercedes |
+| 23 | Marina | Iniciante | 12 meses |
+| 7 | Beatriz | Iniciante | 6 meses |
+
+Liste e busque os pilotos. Registre os pódios `44, 23, 16` e `23, 16, 7`. A classificação esperada é Marina (13), Rafael (10), Lucas (10) e Beatriz (3). Tente registrar `44, 44, 23`: o sistema deve rejeitar a operação sem alterar pontos. Tente também cadastrar um número repetido e buscar um inexistente. Feche e reabra o programa para confirmar a persistência. No Workbench, consulte:
+
+```sql
+USE racecontrol;
+SELECT * FROM piloto ORDER BY pontos DESC, numero;
+```
+
+Se o banco já contiver esses números, use outros números disponíveis; não apague dados existentes apenas para testar.
 
 ## Escopo
 
-O RaceControl funciona pelo console, com dados de demonstração armazenados em memória. Não utiliza banco de dados, interface gráfica, bibliotecas externas ou histórico persistente de corridas.
-
----
-
-Projeto acadêmico de Programação Orientada a Objetos — SPTech.
+Projeto acadêmico em Java puro, com JDBC e MySQL. Não utiliza interface gráfica, frameworks web ou serviços externos. A aplicação foi planejada para execução local e didática, sem autenticação de usuários.
